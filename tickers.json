@@ -84,6 +84,20 @@
       "onboarded": true
     },
     {
+      "ticker": "GDDY",
+      "name": "GoDaddy Inc.",
+      "logo": "logos/godaddy.svg",
+      "role": "first-look",
+      "onboarded": true
+    },
+    {
+      "ticker": "ADSK",
+      "name": "Autodesk, Inc.",
+      "logo": "logos/autodesk.svg",
+      "role": "first-look",
+      "onboarded": true
+    },
+    {
       "ticker": "TCOM",
       "name": "Trip.com",
       "logo": null,
