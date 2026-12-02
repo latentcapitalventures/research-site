@@ -4,6 +4,15 @@
   "updated": "2026-12-02",
   "packs": [
     {
+      "ticker": "ADSK-firstlook-2026-12-02",
+      "name": "First look: Autodesk, Inc.",
+      "path": "ADSK-firstlook-2026-12-02/",
+      "kind": "key-metrics",
+      "summary": "First look: Autodesk, Inc.",
+      "updated": "2026-12-02",
+      "pdf": false
+    },
+    {
       "ticker": "AMZN-zbar-2026-11-09",
       "name": "Amazon — key metrics through Q3 2026 (income, segments, cash, backlog, headcount, shares, EPS, trailing PE)",
       "path": "AMZN-zbar-2026-11-09/",
@@ -658,6 +667,18 @@
     }
   ],
   "pages": [
+    {
+      "id": "ADSK-firstlook-2026-12-02",
+      "type": "key-metrics",
+      "scope": "ticker",
+      "title": "First look: Autodesk, Inc.",
+      "summary": "First look: Autodesk, Inc.",
+      "as_of": "2026-12-02",
+      "status": "live",
+      "pdf": false,
+      "ticker": "ADSK",
+      "url": "/t/ADSK/key-metrics/"
+    },
     {
       "id": "AMZN-zbar-2026-09-25",
       "type": "key-metrics",
