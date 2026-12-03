@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "title": "Latent Capital · Research",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "packs": [
     {
       "ticker": "ADSK-firstlook-2026-12-02",
@@ -233,6 +233,15 @@
       "kind": "dig",
       "summary": "What management highlighted and where analysts pushed on the Q1 and Q2 2026 calls for Amazon, Alphabet, Booking, IBKR, Spotify, Uber and Zillow, with the next earnings date for each.",
       "updated": "2026-10-14",
+      "pdf": false
+    },
+    {
+      "ticker": "GDDY-airo-2026-12-03",
+      "name": "GoDaddy — paying now for Airo, hoping to be paid in 2028",
+      "path": "GDDY-airo-2026-12-03/",
+      "kind": "dig",
+      "summary": "A deeper look at GoDaddy after the first look: why the stock halved, how Applications & Commerce and Core are growing, what Airo and the domain market imply, and whether management’s record on guidance still holds. Stay watch.",
+      "updated": "2026-12-03",
       "pdf": false
     },
     {
@@ -981,6 +990,23 @@
       ],
       "slug": "earnings-recap",
       "url": "/x/earnings-recap/"
+    },
+    {
+      "id": "GDDY-airo-2026-12-03",
+      "type": "dig",
+      "scope": "ticker",
+      "title": "GoDaddy — paying now for Airo, hoping to be paid in 2028",
+      "summary": "A deeper look at GoDaddy after the first look: why the stock halved, how Applications & Commerce and Core are growing, what Airo and the domain market imply, and whether management’s record on guidance still holds. Stay watch.",
+      "as_of": "2026-12-03",
+      "status": "live",
+      "pdf": false,
+      "ticker": "GDDY",
+      "dig_type": "topic",
+      "slug": "airo",
+      "url": "/t/GDDY/dig/airo/",
+      "related": [
+        "GDDY-firstlook-2026-12-02"
+      ]
     },
     {
       "id": "GDDY-firstlook-2026-12-02",
