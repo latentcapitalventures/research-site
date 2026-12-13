@@ -1,0 +1,757 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>First look: MSCI Inc. (MSCI)</title><style>
+    :root {
+      --ink: #1B1A17;
+      --paper: #F5F0E8;
+      --line: #9C958A;
+      --soft-ink: #5C564C;
+      --signal: #B86B3C;
+      --alert: #A8483C;
+      --white: #FFFEFB;
+      --card: #FFFEFB;
+      --chart-copper: #B86B3C;
+      --chart-indigo: #3D4F6F;
+      --chart-sage: #5F7358;
+      --chart-ochre: #C4A04A;
+      --chart-plum: #6E4F62;
+      --chart-slate: #5E6670;
+      --chart-clay: #9A6B55;
+      --chart-sea: #3F6A68;
+      --measure: 42rem;
+      --serif: 'Libre Baskerville', Georgia, 'Times New Roman', 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;
+      --sans: 'IBM Plex Sans', Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Fluid gutters via clamp. .tldr sits inside main and fills that measure. */
+    main {
+      max-width: var(--measure);
+      width: min(var(--measure), calc(100% - 2 * clamp(0.85rem, 4vw, 1.15rem)));
+      margin: 0 auto;
+      padding: 0 0 3.5rem;
+    }
+    .letterhead {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0.85rem 0 0.95rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 1.35rem;
+    }
+    .letterhead-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .letterhead-brand .lockup {
+      width: 155px; height: 42px; object-fit: contain; object-position: left center;
+      display: block;
+    }
+    .letterhead-meta {
+      text-align: right;
+      color: var(--soft-ink);
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.55;
+    }
+    .letterhead-meta strong { color: var(--ink); font-weight: 800; }
+    header.mast {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+    }
+    .kicker {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--soft-ink);
+    }
+    h1 {
+      font-family: var(--sans);
+      font-size: clamp(1.65rem, 4.2vw, 2.15rem);
+      font-weight: 650;
+      margin: 0.35rem 0 0.45rem;
+      letter-spacing: -0.04em;
+      line-height: 1.12;
+      max-width: none;
+    }
+    h2 {
+      font-family: var(--sans);
+      font-size: 1.12rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 2rem 0 0.75rem;
+      max-width: none;
+    }
+    p {
+      margin: 0 0 1em;
+      max-width: none;
+    }
+    .meta {
+      color: var(--soft-ink);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+    }
+    .tldr {
+      width: 100%;
+      max-width: none;
+      overflow: visible;
+      background: var(--card);
+      border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+      border-radius: 0;
+      padding: 1rem 1.15rem 1.05rem;
+      margin: 0 0 1.35rem;
+      border-left: 0;
+      border-right: 0;
+      box-sizing: border-box;
+    }
+    .tldr .kicker { margin-bottom: 0.35rem; color: var(--signal); }
+    .buy-box {
+      width: 100%;
+      max-width: none;
+      background: var(--card);
+      border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+      border-left: 3px solid var(--signal);
+      border-right: 0;
+      padding: 0.7rem 1rem 0.8rem;
+      margin: 0 0 1.15rem;
+      box-sizing: border-box;
+    }
+    .buy-box .kicker { margin-bottom: 0.4rem; color: var(--signal); }
+    .buy-box-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.25rem;
+      margin: 0;
+      font-family: var(--sans);
+    }
+    .buy-box-row > div { min-width: 5.5rem; }
+    .buy-box dt {
+      display: block;
+      margin: 0;
+      color: var(--soft-ink);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .buy-box dd {
+      margin: 0.12rem 0 0;
+      font-size: 0.88rem;
+      font-weight: 650;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .buy-box dd.hold { color: var(--alert); }
+    .buy-box dd.gate { color: var(--signal); }
+    .tldr p { margin: 0.25rem 0 0; }
+    .banner {
+      background: color-mix(in srgb, var(--signal) 10%, var(--paper));
+      border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+      border-radius: 0;
+      padding: 0.7rem 0;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      border-left: 0;
+      border-right: 0;
+    }
+    figure .banner {
+      margin: 0 0 0.65rem;
+      font-size: 0.88rem;
+    }
+    /* Narrative callouts are ordinary paragraphs — no signal left bar. */
+    .warnings {
+      background: var(--card);
+      border-left: 3px solid var(--alert);
+      padding: 0.75rem 0.95rem;
+      margin: 1.75rem 0 1.5rem;
+    }
+    .warnings ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+    .warnings li { margin-bottom: 0.35rem; }
+    .chart-card-shell {
+      margin: 0.5rem 0 1.4rem;
+      width: 100%;
+      max-width: none;
+    }
+    figure {
+      margin: 0.5rem 0 1.4rem;
+      width: 100%;
+      max-width: none;
+      padding-bottom: 4px;
+    }
+    .chart-card-shell > figure {
+      margin: 0;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      border: none;
+      border-radius: 0;
+      background: var(--paper);
+      display: block;
+    }
+    figcaption,
+    .chart-note {
+      font-family: var(--sans);
+      font-size: 10px;
+      color: var(--line);
+      margin-top: 0.45rem;
+      line-height: 1.45;
+    }
+    figcaption .method,
+    .chart-note .method {
+      display: block;
+      font-size: 10px;
+      color: var(--line);
+      margin-top: 0.2rem;
+    }
+    .chart-note-alt {
+      display: block;
+      margin-top: 0.2rem;
+    }
+    .chart-takeaway {
+      font-family: var(--serif);
+      color: var(--ink);
+      font-size: 1.38rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      max-width: 720px;
+      margin: 0 0 0.35rem;
+    }
+    .chart-subtitle {
+      font-family: var(--sans);
+      color: var(--soft-ink);
+      font-size: 0.84rem;
+      line-height: 1.45;
+      max-width: 720px;
+      margin: 0 0 0.85rem;
+    }
+    .chart-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.55rem;
+      align-items: center;
+      margin: 0 0 0.5rem;
+      font-family: var(--sans);
+    }
+    .chart-toolbar .chart-toolbar-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--soft-ink);
+      margin-right: 0.2rem;
+      font-weight: 800;
+    }
+    .chart-toolbar button {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      color: var(--ink);
+      font: inherit;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      padding: 0.28rem 0.65rem;
+      cursor: pointer;
+    }
+    .chart-toolbar button:hover {
+      border-color: var(--signal);
+      color: var(--signal);
+    }
+    .chart-toolbar button:focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 2px;
+    }
+    .chart-toolbar button[aria-pressed="true"] {
+      background: color-mix(in srgb, var(--signal) 14%, var(--paper));
+      border-color: var(--signal);
+      color: var(--signal);
+      font-weight: 700;
+    }
+    .chart-toolbar .chart-zoom-reset {
+      margin-left: 0;
+    }
+    .chart-toolbar-end {
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    /* Designer chart-card footer (footer.css), mark height overridden 24→28px. */
+    .lc-footer {
+      --lc-ink: #1B1A17;
+      --lc-paper: #F5F0E8;
+      --lc-line: #9C958A;
+      --lc-soft: #5C564C;
+      --lc-copper: #B86B3C;
+      --lc-fg: var(--lc-ink);
+      --lc-bg: var(--lc-paper);
+      --lc-handle: var(--lc-soft);
+      --lc-rule: var(--lc-line);
+      --lc-mark: 28px;
+      --lc-word: 15px;
+      --lc-handle-size: 11px;
+      --lc-gap: 8px;
+      --lc-pad-y: 10px;
+      --lc-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+      --lc-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      gap: var(--lc-gap);
+      padding: var(--lc-pad-y) 0;
+      margin-top: 0.7rem;
+      border-top: 1px solid var(--lc-rule);
+      background: var(--lc-bg);
+      color: var(--lc-fg);
+      min-width: 320px;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .lc-footer.dark {
+      --lc-fg: var(--lc-paper);
+      --lc-bg: var(--lc-ink);
+      --lc-handle: var(--lc-line);
+      --lc-rule: var(--lc-soft);
+    }
+    .lc-footer img {
+      height: var(--lc-mark);
+      width: auto;
+      max-width: none;
+      display: block;
+      flex: none;
+    }
+    figure .lc-footer img {
+      width: auto;
+      height: var(--lc-mark);
+      background: transparent;
+    }
+    .lc-footer img.lc-mark-dark { display: none; }
+    .lc-footer.dark img.lc-mark-light { display: none; }
+    .lc-footer.dark img.lc-mark-dark { display: block; }
+    .lc-footer .lc-word {
+      font: 400 var(--lc-word)/1 var(--lc-serif);
+      letter-spacing: .005em;
+      white-space: nowrap;
+    }
+    .lc-footer .lc-handle {
+      margin-left: auto;
+      font: 400 var(--lc-handle-size)/1 var(--lc-sans);
+      color: var(--lc-handle);
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+    @media (max-width: 319px) {
+      .lc-footer { min-width: 0; flex-wrap: wrap; }
+      .lc-footer .lc-handle { margin-left: 0; flex-basis: 100%; }
+    }
+    .chart-cagr-readout {
+      font-size: 0.72rem;
+      color: var(--soft-ink);
+      letter-spacing: 0.01em;
+      font-weight: 500;
+    }
+    .chart-canvas-wrap {
+      display: none;
+      position: relative;
+      width: 100%;
+      height: 24rem;
+      border: none;
+      border-radius: 0;
+      background: var(--paper);
+      padding: 0.35rem 0.5rem 0.15rem;
+    }
+    .chart-canvas-wrap canvas { touch-action: none; cursor: grab; }
+    .chart-zoom-rect {
+      position: absolute;
+      display: none;
+      pointer-events: none;
+      border: 1px dashed var(--signal);
+      background: color-mix(in srgb, var(--signal) 12%, transparent);
+      z-index: 2;
+    }
+    .chart-interactive.js-ready .chart-canvas-wrap { display: block; }
+    .chart-interactive.js-ready .chart-png { display: none; }
+    .chart-hint {
+      display: none;
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      color: var(--soft-ink);
+      margin: 0.4rem 0 0;
+    }
+    .chart-interactive.js-ready .chart-hint,
+    .chart-card-shell.js-ready .chart-hint { display: block; }
+    @media (max-width: 640px) {
+      .chart-canvas-wrap { height: 18rem; }
+      .chart-toolbar button { padding: 0.35rem 0.55rem; }
+      .letterhead-brand .lockup { width: 120px; height: 34px; }
+      .letterhead-meta { display: none; }
+    }
+    @media (max-width: 390px) {
+      .lc-footer { --lc-handle-size: 11px; }
+    }
+    .win-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.25rem;
+      align-items: center;
+      margin: 0.35rem 0 0.85rem;
+      font-family: var(--sans);
+    }
+    .win-toggle {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .win-toggle-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--soft-ink);
+      font-weight: 700;
+      margin-right: 0.15rem;
+    }
+    .win-toggle button {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      color: var(--ink);
+      font: inherit;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      padding: 0.22rem 0.55rem;
+      cursor: pointer;
+    }
+    .win-toggle button:hover {
+      border-color: var(--ink);
+    }
+    .win-toggle button:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+    .win-toggle button[aria-pressed="true"] {
+      background: var(--paper);
+      border-color: var(--ink);
+      font-weight: 700;
+      box-shadow: inset 0 -2px 0 var(--ink);
+    }
+    .win-footnote,
+    .win-hint {
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      color: var(--soft-ink);
+      margin: 0.15rem 0 1rem;
+    }
+    @media print {
+      .chart-toolbar,
+      .chart-canvas-wrap,
+      .chart-hint,
+      .win-toggles,
+      .win-hint,
+      .report-controls { display: none !important; }
+      .chart-interactive .chart-png { display: block !important; }
+      main { max-width: none; width: auto; padding: 0.4in; }
+    }
+    .gaps li { margin-bottom: 0.4rem; }
+    table.md {
+      width: 100%;
+      max-width: none;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      font-family: var(--sans);
+      margin: 0 0 1.15rem;
+    }
+    table.md th, table.md td {
+      border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+      padding: 0.4rem 0.55rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.md th {
+      background: color-mix(in srgb, var(--line) 18%, var(--paper));
+      color: var(--soft-ink);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    ul.story, ol.story { margin: 0 0 1em; padding-left: 1.15rem; }
+    ul.story li, ol.story li { margin-bottom: 0.4rem; }
+    table.md tr.tint-good td {
+      background: color-mix(in srgb, #5F7358 14%, var(--paper));
+    }
+    table.md tr.tint-neutral td {
+      background: color-mix(in srgb, var(--line) 24%, var(--paper));
+    }
+    table.md tr.tint-yellow td {
+      background: color-mix(in srgb, #C4A04A 16%, var(--paper));
+    }
+    table.md tr.tint-amber td {
+      background: color-mix(in srgb, #C4A04A 16%, var(--paper));
+    }
+    table.md tr.tint-bad td {
+      background: color-mix(in srgb, var(--alert) 16%, var(--paper));
+    }
+    .tint-chip {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.05rem 0.38rem;
+      border: 0;
+      border-radius: 2px;
+      font-family: var(--sans);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.3;
+      text-transform: uppercase;
+      vertical-align: 0.12em;
+    }
+    .tint-chip-green {
+      background: color-mix(in srgb, #5F7358 28%, var(--card));
+      color: #2E4030;
+    }
+    .tint-chip-yellow {
+      background: color-mix(in srgb, #C4A04A 38%, var(--card));
+      color: #6B5420;
+    }
+    .tint-chip-red {
+      background: color-mix(in srgb, var(--alert) 20%, var(--card));
+      color: var(--alert);
+    }
+    .chart-note { font-size: 0.88rem; color: var(--soft-ink); margin: 0 0 0.4rem; }
+    .defs dl { margin: 0.3rem 0 1rem; }
+    .defs dt { font-weight: 600; margin-top: 0.85rem; font-family: var(--sans); font-size: 0.95rem; }
+    .defs dd { margin: 0.2rem 0 0.45rem; font-size: 0.95rem; }
+    .defs .src {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      color: var(--soft-ink);
+      margin-top: 0.2rem;
+    }
+    .derived-block {
+      margin: 1.5rem 0 1.75rem;
+      padding: 1rem 0 1.15rem;
+      border-top: 1.5px dashed var(--alert);
+      border-bottom: 1.5px dashed var(--alert);
+      border-left: 0;
+      border-right: 0;
+      border-radius: 0;
+      background:
+        repeating-linear-gradient(
+          -12deg,
+          transparent,
+          transparent 18px,
+          color-mix(in srgb, var(--alert) 4%, transparent) 18px,
+          color-mix(in srgb, var(--alert) 4%, transparent) 36px
+        );
+    }
+    .derived-block > h2 { margin-top: 0.35rem; }
+    .derived-kicker {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--alert);
+      margin: 0 0 0.2rem;
+    }
+    .report-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0.55rem 0 0;
+      font-family: var(--sans);
+    }
+    .derived-chrome-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--soft-ink);
+      cursor: pointer;
+      user-select: none;
+      letter-spacing: 0.01em;
+    }
+    .derived-chrome-toggle input {
+      accent-color: var(--alert);
+      width: 0.95rem;
+      height: 0.95rem;
+      margin: 0;
+    }
+    html.derived-chrome-off .derived-kicker,
+    html.derived-chrome-off .derived-banner,
+    html.derived-chrome-off .derived-badge {
+      display: none !important;
+    }
+    html.derived-chrome-off .derived-block {
+      border-top: none;
+      border-bottom: none;
+      background: none;
+      padding-top: 0.15rem;
+      padding-bottom: 0.15rem;
+    }
+    .assumption-wrap {
+      position: relative;
+      margin: 0.7rem 0 1.1rem;
+      padding: 0.55rem 0 0.15rem;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--chart-ochre) 8%, transparent);
+      overflow: hidden;
+    }
+    .assumption-wrap::before {
+      content: "ASSUMPTION — N not disclosed.";
+      position: absolute;
+      right: 0.4rem;
+      top: 50%;
+      transform: translateY(-50%) rotate(-18deg);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: color-mix(in srgb, var(--alert) 22%, transparent);
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 1;
+    }
+    .assumption-wrap table.md { position: relative; z-index: 2; background: transparent; }
+    .assumption-wrap table.md th {
+      background: color-mix(in srgb, var(--paper) 85%, var(--white));
+    }
+    .def {
+      border-bottom: 1px dotted var(--signal);
+      position: relative;
+      cursor: help;
+      color: inherit;
+    }
+    .def:hover::after,
+    .def:focus-visible::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 0.35rem);
+      z-index: 5;
+      width: min(17rem, 70vw);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      line-height: 1.4;
+      padding: 0.5rem 0.65rem;
+      border-radius: 4px;
+      box-shadow: 0 2px 12px color-mix(in srgb, var(--ink) 28%, transparent);
+    }
+    .next ol { padding-left: 1.2rem; }
+    .next li { margin-bottom: 0.45rem; }
+    section { margin: 0; padding: 0; }
+    main > footer {
+      margin-top: 2.25rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--line);
+      color: var(--soft-ink);
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+    @media print {
+      .tldr, .buy-box, .warnings, .banner, .derived-block, figure, .chart-card-shell { break-inside: avoid; }
+      h2 { break-after: avoid; }
+    }
+    /* Full justify — signed off Lattice draft */
+    main p,
+    main li,
+    main .lede,
+    main .prose,
+    main .body-copy,
+    main .section p,
+    main figcaption,
+    main .chart-note,
+    .letter-body p,
+    .opening p,
+    .story p {
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+    main h1, main h2, main h3, main h4,
+    main .kicker, main .meta, main th,
+    main .chart-toolbar, main .letterhead,
+    main .report-controls, main .buy-box,
+    main .chart-card-footer,
+    main .lc-footer {
+      text-align: left;
+      text-justify: auto;
+      hyphens: manual;
+    }
+  
+figure.dig{margin:1.4rem 0 1.6rem;background:#FFFEFB;border:1px solid #d9d2c6;padding:.8rem .9rem .5rem}
+.ftitle{font-family:var(--sans);font-weight:650;font-size:.92rem;margin-bottom:.4rem}
+.cw{position:relative;width:100%}
+p.cap{font-size:.9rem;margin:.5rem 0 .1rem}
+p.src{font-family:var(--sans);font-size:.72rem;color:#1B1A17;margin:0 0 .2rem}
+table.t{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.78rem;margin:.6rem 0 1.2rem}
+table.t th,table.t td{border-bottom:1px solid #d9d2c6;padding:.32rem .35rem;text-align:left;vertical-align:top}
+dl.kpis{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;background:#FFFEFB;border:1px solid #d9d2c6;padding:.7rem .9rem;margin:1rem 0}
+dl.kpis div{min-width:8rem} dl.kpis dt{font-family:var(--sans);font-size:.7rem;color:#1B1A17} dl.kpis dd{margin:0;font-weight:650}
+abbr{text-decoration:underline dotted #B86B3C;text-underline-offset:2px;cursor:help}
+.foot{font-family:var(--sans);font-size:.75rem;border-top:1px solid var(--line);margin-top:2rem;padding-top:.6rem}
+</style></head><body><main>
+<div class="letterhead"><div class="letterhead-brand"><img class="lockup" src="facet-l-lockup.png" width="155" height="42" alt="Latent Capital"/></div><div class="letterhead-meta"><strong>MSCI-firstlook-2026-12-11 · MSCI Inc.</strong><br/>First look · prices to 11 Dec 2026 close</div></div>
+<header class="mast"><div class="kicker">Latent Capital · First look · MSCI Inc.</div>
+<h1>MSCI (MSCI): a toll on index funds, and about a quarter of it rides the market</h1>
+<p class="meta">USD as reported · SEC filings and Yahoo prices · "my math" marks derived figures · blanks are labelled · prices to the 11 December 2026 close</p></header>
+<dl class="buy-box-row kpis">
+<div><dt>Close, 11 Dec 2026</dt><dd>$640.46</dd></div>
+<div><dt>Weekly P/E, week to 11 Dec</dt><dd>34.6×</dd></div>
+<div><dt>Weekly P/FCF</dt><dd>30.0×</dd></div>
+<div><dt><abbr title="TTM: trailing twelve months, the last four reported quarters.">TTM</abbr> revenue</dt><dd>$3,432.4M, +12.3%</dd></div>
+<div><dt><abbr title="TTM: trailing twelve months, the last four reported quarters.">TTM</abbr> diluted EPS</dt><dd>$18.89, +19.7%</dd></div>
+<div><dt><abbr title="Asset-based fees: fees MSCI earns from funds, ETFs and futures that use an MSCI index, charged mostly as a share of the assets in those products. They rise and fall with markets.">asset-based fees</abbr> share of revenue</dt><dd>26.7% <abbr title="TTM: trailing twelve months, the last four reported quarters.">TTM</abbr></dd></div>
+<div><dt>Diluted shares, Q3 2026</dt><dd>72.3M</dd></div>
+</dl>
+<p>MSCI licenses the indexes that funds and benchmarks are built on. About three quarters of revenue is subscription, with 95% retention, and Index earns a 77% margin. The other quarter is <abbr title="Asset-based fees: fees MSCI earns from funds, ETFs and futures that use an MSCI index, charged mostly as a share of the assets in those products. They rise and fall with markets.">asset-based fees</abbr>: a cut of the assets in funds that track its indexes. That quarter is why revenue grew 12% rather than the 8–9% of the subscription business, and it is why a quarter of the story depends on the stock market.</p>
+<p>The price is 34.6 times trailing earnings. That is below MSCI's own five-year median of about 39 times, but it is not cheap for growth that is partly the market's. The fee per dollar of ETF assets has slipped from 2.54 to 2.28 <abbr title="Basis points (bps): hundredths of a percent. 2.28 bps is 0.0228% of assets a year.">bps</abbr>, and BlackRock, 12% of revenue, has a revised fee schedule from 2026 with another step in 2027. Diluted shares are down a quarter in ten years, but 2025 buybacks ran ahead of <abbr title="Free cash flow: cash from operations minus capital spending. The house measure counts spending on property and equipment; MSCI also counts capitalised software.">free cash flow</abbr>. Henry Fernandez has been chief executive since 1998 and bought about $12.5M of stock in the open market over the past year; no successor is named after the president retired. <b>Call: watch.</b></p>
+<h2>Where the revenue comes from</h2>
+<table class="t"><thead><tr><th>Segment, first nine months of 2026</th><th>Revenue $M</th><th>Growth</th><th>Adjusted EBITDA margin</th><th>Retention, Q3 2026</th></tr></thead><tbody><tr><td>Index</td><td>1,539.9</td><td>+17.8%</td><td>77.0%</td><td>97.1%</td></tr><tr><td>&nbsp;&nbsp;of which asset-based fees</td><td>704.2</td><td>+26.0%</td><td>—</td><td>not calculated</td></tr><tr><td>Analytics</td><td>570.4</td><td>+7.2%</td><td>45.0%</td><td>94.3%</td></tr><tr><td>Sustainability &amp; Climate</td><td>277.5</td><td>+5.3%</td><td>38.5%</td><td>91.0%</td></tr><tr><td>Private Assets</td><td>222.0</td><td>+6.5%</td><td>22.2%</td><td>94.2%</td></tr><tr><td><b>Total</b></td><td><b>2,609.8</b></td><td><b>+12.9%</b></td><td><b>61.2%</b></td><td><b>95.0%</b></td></tr></tbody></table>
+<p class="src">Source: MSCI third-quarter 2026 earnings release, 20 October 2026. <abbr title="Run Rate: the annualised value of the recurring part of signed client contracts, as if all were renewed. For fees tied to fund assets it uses assets at the period end.">Run Rate</abbr> is the annualised value of signed recurring contracts.</p>
+<h2>Sensitivity 1: fees that move with the market</h2>
+<figure class="dig" id="fig-c_share"><div class="ftitle">Asset-based fees as a share of operating revenue</div><div class="cw" style="height:320px"><canvas id="c_share"></canvas></div><p class="cap">The share fell to 22.0% in 2023 and has climbed to 26.7% over the last twelve months. About one dollar in four now moves with the assets in funds that track MSCI indexes.</p><p class="src">Source: MSCI annual reports for 2021–2025; last twelve months is my math from the annual report and the third-quarter 2026 filing. The company prints 27.1%, 23.5% and 22.0% for 2021, 2022 and 2023, and rounds FY2025 to 25% (24.6% unrounded).</p></figure>
+<figure class="dig" id="fig-c_aum"><div class="ftitle">Assets in ETFs linked to MSCI equity indexes, end of quarter, $B</div><div class="cw" style="height:320px"><canvas id="c_aum"></canvas></div><p class="cap">Assets fell 25.5% from December 2021 to September 2022, and have since reached $2,905B. The 2026 quarters are rounded in the company release.</p><p class="src">Source: MSCI annual reports for 2022, 2023 and 2025; third-quarter 2026 earnings release for 2026.</p></figure>
+<figure class="dig" id="fig-c_bps"><div class="ftitle">Fee rate on those ETF assets, end of quarter, bps</div><div class="cw" style="height:320px"><canvas id="c_bps"></canvas></div><p class="cap">The fee per dollar of ETF assets is down from 2.54 to 2.28 bps, about 10%. The step down in 2026 follows the BlackRock licence amendment that took effect on 1 January 2026. The first three quarters of 2021 are blank: the fee rate was not in the releases I pulled.</p><p class="src">Source: MSCI quarterly earnings releases for the fourth quarters of 2022, 2023 and 2025, the third quarter of 2024 and the third quarter of 2026.</p></figure>
+<p>In 2022, asset-based fees fell only 4.7% while ETF assets fell 25.5% from peak to trough; total revenue still grew 10%.</p>
+<h2>Sensitivity 2: competition and fee pressure</h2>
+<p>In October 2012 Vanguard moved 22 funds with $537B of assets to FTSE and CRSP indexes, and MSCI shares fell 27% that day.</p>
+<h2>Share count and capital return</h2>
+<figure class="dig" id="fig-c_shares"><div class="ftitle">Diluted weighted-average shares, millions</div><div class="cw" style="height:320px"><canvas id="c_shares"></canvas></div><p class="cap">The quarterly count starts at 100.0M in the first quarter of 2016 and is 72.3M now. On annual averages it went from 96.5M (2016) to 76.6M (2025). Shares outstanding were 71.7M on 30 September 2026, against 73.6M at the end of 2025.</p><p class="src">Source: MSCI 10-K and 10-Q filings and earnings releases; share count note in the third-quarter 2026 filing.</p></figure>
+<figure class="dig" id="fig-c_cash"><div class="ftitle">Cash spent on buybacks against free cash flow, $M</div><div class="cw" style="height:320px"><canvas id="c_cash"></canvas></div><p class="cap">In 2025 MSCI spent $2.48B on buybacks against $1.55B of free cash flow, and paid $0.56B in dividends, so free cash flow did not cover it. The house measure of free cash flow counts only spending on property and equipment; MSCI also capitalises software, so the third bar deducts that too.</p><p class="src">Source: MSCI cash flow statements in the annual reports for 2023 and 2025 and the third-quarter 2026 filing; last twelve months is my math.</p></figure>
+<h2>Valuation</h2>
+<figure class="dig" id="fig-c_pe"><div class="ftitle">Weekly P/E: volume-weighted weekly price divided by trailing twelve-month diluted EPS</div><div class="cw" style="height:340px"><canvas id="c_pe"></canvas></div><p class="cap">Weekly readings from 2016 to 11 December 2026. Q4 2025 diluted EPS uses the printed $3.81. The latest week is 34.6×.</p><p class="src">Source: Yahoo Finance daily prices for the weekly price; EPS from MSCI filings and the fourth-quarter 2025 earnings release. </p></figure>
+<figure class="dig" id="fig-c_peer"><div class="ftitle">Latest weekly P/E, MSCI and peers, week of 30 November 2026 (×)</div><div class="cw" style="height:320px"><canvas id="c_peer"></canvas></div><p class="cap">SPGI and ICE stay in the legend as blank series: their fourth-quarter diluted EPS was not found in the earnings releases, so no multiple is shown. MCO is on results to 30 September 2026 and FDS to 31 August 2026. S&amp;P Dow Jones Indices sits inside SPGI, and FTSE Russell inside LSEG, which does not file with the SEC; CRSP and Solactive are private. None of the four has a stand-alone multiple here.</p><p class="src">Source: Peers from their own filings and earnings releases; MSCI corrected (my math).</p></figure>
+<h2>Proposed falsifiers (proposed, not locked; for Latent to weigh)</h2>
+<ol>
+<li><b>Price outruns volume.</b> The end-of-quarter ETF fee rate falls below about 2.1 <abbr title="Basis points (bps): hundredths of a percent. 2.28 bps is 0.0228% of assets a year.">bps</abbr> (now 2.28), or ETF fee revenue growth trails average ETF asset growth by more than 15 points for four quarters (third quarter 2026: about 8 points). The January 2027 BlackRock step is the first test.</li>
+<li><b>A big client leaves or reprices again.</b> Any licensee above 5% of revenue moves a fund range to another index provider, or BlackRock's share of Index revenue stops growing while ETF assets keep rising.</li>
+<li><b>The non-market half stalls.</b> Organic recurring subscription <abbr title="Run Rate: the annualised value of the recurring part of signed client contracts, as if all were renewed. For fees tied to fund assets it uses assets at the period end.">Run Rate</abbr> growth stays below 6% for four quarters (third quarter 2026: 8.7%), or total retention falls below 93%, or net debt to EBITDA goes above the 3.5× ceiling while buybacks still exceed free cash flow.</li>
+</ol>
+<p class="foot">Latent Capital · @latent__capital · 13 December 2026 (America/New_York). USD as reported; no FX conversion.</p>
+</main><script type="application/json" id="chart-cfg">[["c_share", {"type": "line", "data": {"labels": ["FY2021", "FY2022", "FY2023", "FY2024", "FY2025", "TTM Q3 2026"], "datasets": [{"label": "Asset-based fees, % of revenue", "data": [27.1, 23.5, 22.0, 23.0, 24.6, 26.7], "borderColor": "#B86B3C", "backgroundColor": "#B86B3C", "spanGaps": false, "pointRadius": 4}]}, "options": {"scales": {"y": {"min": 15, "max": 35, "title": {"display": true, "text": "% of revenue"}}}}}], ["c_aum", {"type": "bar", "data": {"labels": ["2021 Q1", "2021 Q2", "2021 Q3", "2021 Q4", "2022 Q1", "2022 Q2", "2022 Q3", "2022 Q4", "2023 Q1", "2023 Q2", "2023 Q3", "2023 Q4", "2024 Q1", "2024 Q2", "2024 Q3", "2024 Q4", "2025 Q1", "2025 Q2", "2025 Q3", "2025 Q4", "2026 Q1", "2026 Q2", "2026 Q3"], "datasets": [{"label": "ETF assets, end of quarter ($B)", "data": [1209.6, 1336.2, 1336.6, 1451.6, 1389.3, 1189.5, 1081.2, 1222.9, 1305.4, 1372.5, 1322.8, 1468.9, 1582.6, 1631.9, 1761.8, 1724.7, 1783.1, 2024.6, 2211.0, 2340.7, 2403, 2818, 2905], "borderColor": "#B86B3C", "backgroundColor": "#B86B3C", "spanGaps": false}]}, "options": {"scales": {"y": {"title": {"display": true, "text": "$B"}}}}}], ["c_bps", {"type": "line", "data": {"labels": ["2021 Q1", "2021 Q2", "2021 Q3", "2021 Q4", "2022 Q1", "2022 Q2", "2022 Q3", "2022 Q4", "2023 Q1", "2023 Q2", "2023 Q3", "2023 Q4", "2024 Q1", "2024 Q2", "2024 Q3", "2024 Q4", "2025 Q1", "2025 Q2", "2025 Q3", "2025 Q4", "2026 Q1", "2026 Q2", "2026 Q3"], "datasets": [{"label": "Fee rate, end of quarter (bps)", "data": [null, null, null, 2.54, 2.51, 2.52, 2.52, 2.54, 2.53, 2.52, 2.51, 2.5, 2.48, 2.47, 2.44, 2.44, 2.43, 2.43, 2.41, 2.41, 2.35, 2.28, 2.28], "borderColor": "#B86B3C", "backgroundColor": "#B86B3C", "spanGaps": false, "pointRadius": 3}]}, "options": {"scales": {"y": {"min": 2.2, "max": 2.6, "title": {"display": true, "text": "bps"}}}}}], ["c_shares", {"type": "line", "data": {"labels": ["2016 Q1", "2016 Q2", "2016 Q3", "2016 Q4", "2017 Q1", "2017 Q2", "2017 Q3", "2017 Q4", "2018 Q1", "2018 Q2", "2018 Q3", "2018 Q4", "2019 Q1", "2019 Q2", "2019 Q3", "2019 Q4", "2020 Q1", "2020 Q2", "2020 Q3", "2020 Q4", "2021 Q1", "2021 Q2", "2021 Q3", "2021 Q4", "2022 Q1", "2022 Q2", "2022 Q3", "2022 Q4", "2023 Q1", "2023 Q2", "2023 Q3", "2023 Q4", "2024 Q1", "2024 Q2", "2024 Q3", "2024 Q4", "2025 Q1", "2025 Q2", "2025 Q3", "2025 Q4", "2026 Q1", "2026 Q2", "2026 Q3"], "datasets": [{"label": "MSCI diluted weighted-average shares (M)", "data": [99.998, 96.888, 95.473, 93.845, 91.624, 91.708, 91.868, 92.467, 92.587, 91.586, 91.372, 89.495, 85.649, 85.393, 85.55, 85.546, 85.548, 84.349, 84.479, 83.707, 83.493, 83.295, 83.554, 83.578, 82.286, 81.295, 80.874, 80.424, 80.482, 79.905, 79.5, 79.499, 79.508, 79.245, 78.729, 78.365, 77.8, 77.5, 76.6, 74.697, 73.4, 72.9, 72.3], "borderColor": "#B86B3C", "backgroundColor": "#B86B3C", "spanGaps": false, "pointRadius": 0}]}, "options": {"scales": {"y": {"title": {"display": true, "text": "millions"}}}}}], ["c_cash", {"type": "bar", "data": {"labels": ["FY2021", "FY2022", "FY2023", "FY2024", "FY2025", "TTM Q3 2026"], "datasets": [{"label": "Buybacks, cash ($M)", "data": [198.4, 1397.5, 504.2, 885.3, 2484.3, 2042.6], "borderColor": "#A8483C", "backgroundColor": "#A8483C", "spanGaps": false}, {"label": "Free cash flow ($M)", "data": [922.6, 1081.8, 1213.3, 1467.9, 1549.1, 1575.2], "borderColor": "#B86B3C", "backgroundColor": "#B86B3C", "spanGaps": false}, {"label": "Free cash flow after capitalised software ($M, my math)", "data": [883.3, 1022.5, 1145.1, 1386.4, 1458.6, 1454.7], "borderColor": "#8C6B4A", "backgroundColor": "#8C6B4A", "spanGaps": false}]}, "options": {"scales": {"y": {"title": {"display": true, "text": "$M"}}}}}], ["c_pe", {"type": "line", "data": {"labels": ["2016-04-03", "2016-04-10", "2016-04-17", "2016-04-24", "2016-05-01", "2016-05-08", "2016-05-15", "2016-05-22", "2016-05-29", "2016-06-05", "2016-06-12", "2016-06-19", "2016-06-26", "2016-07-03", "2016-07-10", "2016-07-17", "2016-07-24", "2016-07-31", "2016-08-07", "2016-08-14", "2016-08-21", "2016-08-28", "2016-09-04", "2016-09-11", "2016-09-18", "2016-09-25", "2016-10-02", "2016-10-09", "2016-10-16", "2016-10-23", "2016-10-30", "2016-11-06", "2016-11-13", "2016-11-20", "2016-11-27", "2016-12-04", "2016-12-11", "2016-12-18", "2016-12-25", "2017-01-01", "2017-01-08", "2017-01-15", "2017-01-22", "2017-01-29", "2017-02-05", "2017-02-12", "2017-02-19", "2017-02-26", "2017-03-05", "2017-03-12", "2017-03-19", "2017-03-26", "2017-04-02", "2017-04-09", "2017-04-16", "2017-04-23", "2017-04-30", "2017-05-07", "2017-05-14", "2017-05-21", "2017-05-28", "2017-06-04", "2017-06-11", "2017-06-18", "2017-06-25", "2017-07-02", "2017-07-09", "2017-07-16", "2017-07-23", "2017-07-30", "2017-08-06", "2017-08-13", "2017-08-20", "2017-08-27", "2017-09-03", "2017-09-10", "2017-09-17", "2017-09-24", "2017-10-01", "2017-10-08", "2017-10-15", "2017-10-22", "2017-10-29", "2017-11-05", "2017-11-12", "2017-11-19", "2017-11-26", "2017-12-03", "2017-12-10", "2017-12-17", "2017-12-24", "2017-12-31", "2018-01-07", "2018-01-14", "2018-01-21", "2018-01-28", "2018-02-04", "2018-02-11", "2018-02-18", "2018-02-25", "2018-03-04", "2018-03-11", "2018-03-18", "2018-03-25", "2018-04-01", "2018-04-08", "2018-04-15", "2018-04-22", "2018-04-29", "2018-05-06", "2018-05-13", "2018-05-20", "2018-05-27", "2018-06-03", "2018-06-10", "2018-06-17", "2018-06-24", "2018-07-01", "2018-07-08", "2018-07-15", "2018-07-22", "2018-07-29", "2018-08-05", "2018-08-12", "2018-08-19", "2018-08-26", "2018-09-02", "2018-09-09", "2018-09-16", "2018-09-23", "2018-09-30", "2018-10-07", "2018-10-14", "2018-10-21", "2018-10-28", "2018-11-04", "2018-11-11", "2018-11-18", "2018-11-25", "2018-12-02", "2018-12-09", "2018-12-16", "2018-12-23", "2018-12-30", "2019-01-06", "2019-01-13", "2019-01-20", "2019-01-27", "2019-02-03", "2019-02-10", "2019-02-17", "2019-02-24", "2019-03-03", "2019-03-10", "2019-03-17", "2019-03-24", "2019-03-31", "2019-04-07", "2019-04-14", "2019-04-21", "2019-04-28", "2019-05-05", "2019-05-12", "2019-05-19", "2019-05-26", "2019-06-02", "2019-06-09", "2019-06-16", "2019-06-23", "2019-06-30", "2019-07-07", "2019-07-14", "2019-07-21", "2019-07-28", "2019-08-04", "2019-08-11", "2019-08-18", "2019-08-25", "2019-09-01", "2019-09-08", "2019-09-15", "2019-09-22", "2019-09-29", "2019-10-06", "2019-10-13", "2019-10-20", "2019-10-27", "2019-11-03", "2019-11-10", "2019-11-17", "2019-11-24", "2019-12-01", "2019-12-08", "2019-12-15", "2019-12-22", "2019-12-29", "2020-01-05", "2020-01-12", "2020-01-19", "2020-01-26", "2020-02-02", "2020-02-09", "2020-02-16", "2020-02-23", "2020-03-01", "2020-03-08", "2020-03-15", "2020-03-22", "2020-03-29", "2020-04-05", "2020-04-12", "2020-04-19", "2020-04-26", "2020-05-03", "2020-05-10", "2020-05-17", "2020-05-24", "2020-05-31", "2020-06-07", "2020-06-14", "2020-06-21", "2020-06-28", "2020-07-05", "2020-07-12", "2020-07-19", "2020-07-26", "2020-08-02", "2020-08-09", "2020-08-16", "2020-08-23", "2020-08-30", "2020-09-06", "2020-09-13", "2020-09-20", "2020-09-27", "2020-10-04", "2020-10-11", "2020-10-18", "2020-10-25", "2020-11-01", "2020-11-08", "2020-11-15", "2020-11-22", "2020-11-29", "2020-12-06", "2020-12-13", "2020-12-20", "2020-12-27", "2021-01-03", "2021-01-10", "2021-01-17", "2021-01-24", "2021-01-31", "2021-02-07", "2021-02-14", "2021-02-21", "2021-02-28", "2021-03-07", "2021-03-14", "2021-03-21", "2021-03-28", "2021-04-04", "2021-04-11", "2021-04-18", "2021-04-25", "2021-05-02", "2021-05-09", "2021-05-16", "2021-05-23", "2021-05-30", "2021-06-06", "2021-06-13", "2021-06-20", "2021-06-27", "2021-07-04", "2021-07-11", "2021-07-18", "2021-07-25", "2021-08-01", "2021-08-08", "2021-08-15", "2021-08-22", "2021-08-29", "2021-09-05", "2021-09-12", "2021-09-19", "2021-09-26", "2021-10-03", "2021-10-10", "2021-10-17", "2021-10-24", "2021-10-31", "2021-11-07", "2021-11-14", "2021-11-21", "2021-11-28", "2021-12-05", "2021-12-12", "2021-12-19", "2021-12-26", "2022-01-02", "2022-01-09", "2022-01-16", "2022-01-23", "2022-01-30", "2022-02-06", "2022-02-13", "2022-02-20", "2022-02-27", "2022-03-06", "2022-03-13", "2022-03-20", "2022-03-27", "2022-04-03", "2022-04-10", "2022-04-17", "2022-04-24", "2022-05-01", "2022-05-08", "2022-05-15", "2022-05-22", "2022-05-29", "2022-06-05", "2022-06-12", "2022-06-19", "2022-06-26", "2022-07-03", "2022-07-10", "2022-07-17", "2022-07-24", "2022-07-31", "2022-08-07", "2022-08-14", "2022-08-21", "2022-08-28", "2022-09-04", "2022-09-11", "2022-09-18", "2022-09-25", "2022-10-02", "2022-10-09", "2022-10-16", "2022-10-23", "2022-10-30", "2022-11-06", "2022-11-13", "2022-11-20", "2022-11-27", "2022-12-04", "2022-12-11", "2022-12-18", "2022-12-25", "2023-01-01", "2023-01-08", "2023-01-15", "2023-01-22", "2023-01-29", "2023-02-05", "2023-02-12", "2023-02-19", "2023-02-26", "2023-03-05", "2023-03-12", "2023-03-19", "2023-03-26", "2023-04-02", "2023-04-09", "2023-04-16", "2023-04-23", "2023-04-30", "2023-05-07", "2023-05-14", "2023-05-21", "2023-05-28", "2023-06-04", "2023-06-11", "2023-06-18", "2023-06-25", "2023-07-02", "2023-07-09", "2023-07-16", "2023-07-23", "2023-07-30", "2023-08-06", "2023-08-13", "2023-08-20", "2023-08-27", "2023-09-03", "2023-09-10", "2023-09-17", "2023-09-24", "2023-10-01", "2023-10-08", "2023-10-15", "2023-10-22", "2023-10-29", "2023-11-05", "2023-11-12", "2023-11-19", "2023-11-26", "2023-12-03", "2023-12-10", "2023-12-17", "2023-12-24", "2023-12-31", "2024-01-07", "2024-01-14", "2024-01-21", "2024-01-28", "2024-02-04", "2024-02-11", "2024-02-18", "2024-02-25", "2024-03-03", "2024-03-10", "2024-03-17", "2024-03-24", "2024-03-31", "2024-04-07", "2024-04-14", "2024-04-21", "2024-04-28", "2024-05-05", "2024-05-12", "2024-05-19", "2024-05-26", "2024-06-02", "2024-06-09", "2024-06-16", "2024-06-23", "2024-06-30", "2024-07-07", "2024-07-14", "2024-07-21", "2024-07-28", "2024-08-04", "2024-08-11", "2024-08-18", "2024-08-25", "2024-09-01", "2024-09-08", "2024-09-15", "2024-09-22", "2024-09-29", "2024-10-06", "2024-10-13", "2024-10-20", "2024-10-27", "2024-11-03", "2024-11-10", "2024-11-17", "2024-11-24", "2024-12-01", "2024-12-08", "2024-12-15", "2024-12-22", "2024-12-29", "2025-01-05", "2025-01-12", "2025-01-19", "2025-01-26", "2025-02-02", "2025-02-09", "2025-02-16", "2025-02-23", "2025-03-02", "2025-03-09", "2025-03-16", "2025-03-23", "2025-03-30", "2025-04-06", "2025-04-13", "2025-04-20", "2025-04-27", "2025-05-04", "2025-05-11", "2025-05-18", "2025-05-25", "2025-06-01", "2025-06-08", "2025-06-15", "2025-06-22", "2025-06-29", "2025-07-06", "2025-07-13", "2025-07-20", "2025-07-27", "2025-08-03", "2025-08-10", "2025-08-17", "2025-08-24", "2025-08-31", "2025-09-07", "2025-09-14", "2025-09-21", "2025-09-28", "2025-10-05", "2025-10-12", "2025-10-19", "2025-10-26", "2025-11-02", "2025-11-09", "2025-11-16", "2025-11-23", "2025-11-30", "2025-12-07", "2025-12-14", "2025-12-21", "2025-12-28", "2026-01-04", "2026-01-11", "2026-01-18", "2026-01-25", "2026-02-01", "2026-02-08", "2026-02-15", "2026-02-22", "2026-03-01", "2026-03-08", "2026-03-15", "2026-03-22", "2026-03-29", "2026-04-05", "2026-04-12", "2026-04-19", "2026-04-26", "2026-05-03", "2026-05-10", "2026-05-17", "2026-05-24", "2026-05-31", "2026-06-07", "2026-06-14", "2026-06-21", "2026-06-28", "2026-07-05", "2026-07-12", "2026-07-19", "2026-07-26", "2026-08-02", "2026-08-09", "2026-08-16", "2026-08-23", "2026-08-30", "2026-09-06", "2026-09-13", "2026-09-20", "2026-09-27", "2026-10-04", "2026-10-11", "2026-10-18", "2026-10-25", "2026-11-01", "2026-11-08", "2026-11-15", "2026-11-22", "2026-11-29", "2026-12-06", "2026-12-11"], "datasets": [{"label": "MSCI weekly P/E (\u00d7)", "data": [32.43, 32.79, 32.79, 33.45, 33.53, 33.27, 33.72, 33.22, 34.7, 34.75, 34.33, 32.9, 33.07, 30.5, 31.91, 33.09, 33.58, 34.54, 34.93, 35.17, 35.54, 35.98, 36.6, 35.76, 34.82, 35.18, 33.37, 32.71, 32.07, 32.62, 31.8, 31.27, 31.87, 30.82, 31.61, 31.01, 31.67, 31.62, 31.34, 30.97, 30.01, 30.35, 30.23, 30.65, 32.46, 34.01, 34.8, 35.18, 35.28, 35.11, 36.47, 35.79, 33.36, 33.58, 33.5, 33.83, 34.37, 34.39, 33.81, 33.78, 34.45, 35.3, 35.89, 36.32, 35.79, 33.5, 33.09, 33.96, 34.62, 35.48, 35.59, 35.18, 35.7, 36.33, 36.84, 36.63, 37.02, 36.93, 37.52, 35.6, 36.42, 36.64, 35.85, 36.08, 37.9, 37.41, 38.08, 38.42, 38.18, 38.15, 38.12, 37.59, 39.36, 40.67, 41.14, 41.99, 42.88, 41.37, 43.56, 43.39, 43.16, 45.13, 46.59, 47.22, 46.09, 38.77, 39.38, 39.84, 39.72, 39.95, 41.91, 42.08, 42.07, 42.96, 43.83, 45.57, 45.52, 44.08, 40.06, 40.74, 41.19, 41.81, 40.23, 41.45, 41.88, 41.81, 42.82, 43.31, 43.21, 42.51, 42.97, 38.13, 34.3, 33.64, 32.66, 31.83, 32.61, 32.7, 31.93, 33.97, 33.76, 33.16, 30.79, 31.03, 25.63, 26.72, 28.31, 28.72, 29.52, 30.54, 30.77, 31.01, 32.42, 32.77, 33.04, 34.0, 34.44, 31.95, 33.42, 34.21, 34.97, 34.85, 34.93, 34.22, 34.52, 34.46, 35.98, 36.91, 36.53, 36.52, 36.73, 36.11, 36.71, 35.5, 34.18, 32.82, 33.67, 35.28, 35.22, 35.56, 34.91, 35.21, 33.65, 31.65, 32.2, 33.03, 32.11, 34.07, 35.51, 36.28, 37.39, 38.02, 37.82, 38.14, 37.83, 37.9, 39.73, 40.2, 41.45, 42.23, 43.07, 45.02, 47.24, 48.53, 45.52, 46.39, 40.56, 36.71, 40.17, 45.07, 48.04, 50.0, 51.24, 52.26, 53.25, 54.93, 54.41, 51.72, 51.94, 51.42, 52.58, 53.61, 54.73, 59.56, 60.66, 63.27, 61.78, 59.9, 57.82, 59.77, 60.12, 59.75, 55.85, 56.07, 57.08, 53.1, 51.91, 53.76, 52.8, 52.15, 59.42, 58.13, 59.86, 60.04, 62.16, 62.94, 64.85, 64.83, 61.66, 61.76, 59.87, 58.1, 55.94, 59.37, 59.51, 61.48, 57.91, 58.09, 57.67, 57.94, 59.02, 54.61, 57.08, 59.67, 61.25, 62.92, 62.06, 60.14, 58.59, 59.98, 59.95, 60.67, 64.33, 68.02, 64.04, 66.19, 66.82, 67.48, 70.15, 74.18, 74.77, 73.84, 74.47, 76.88, 78.15, 77.22, 76.98, 73.9, 72.48, 73.25, 76.68, 78.74, 79.28, 78.71, 80.66, 76.95, 75.78, 75.89, 72.7, 71.92, 70.67, 65.46, 62.39, 58.79, 57.2, 62.63, 62.94, 61.59, 58.84, 57.83, 53.8, 56.47, 57.33, 55.94, 56.04, 53.24, 52.4, 47.46, 46.15, 42.61, 44.57, 46.84, 48.31, 47.02, 42.81, 45.23, 42.96, 44.17, 42.91, 44.39, 47.22, 50.29, 51.81, 51.25, 48.07, 46.67, 49.04, 48.27, 44.83, 40.73, 42.14, 38.67, 38.63, 43.01, 44.55, 47.18, 47.81, 48.47, 48.88, 48.19, 46.86, 44.65, 44.68, 43.51, 46.35, 47.2, 48.11, 51.01, 51.73, 51.98, 48.85, 48.83, 49.78, 50.22, 51.09, 50.28, 50.0, 48.97, 49.77, 43.37, 43.19, 43.32, 42.59, 42.61, 43.24, 43.69, 44.01, 43.06, 40.73, 41.33, 43.0, 44.38, 47.56, 47.77, 48.06, 46.32, 46.45, 47.37, 47.43, 46.64, 46.04, 45.23, 41.95, 43.14, 41.93, 40.18, 40.01, 41.94, 43.08, 43.69, 43.73, 42.88, 44.6, 45.41, 47.19, 38.23, 37.96, 37.84, 38.76, 41.16, 40.73, 40.12, 38.95, 39.19, 38.35, 38.67, 38.81, 38.58, 36.97, 36.73, 34.77, 31.65, 32.06, 32.51, 33.76, 34.12, 33.64, 33.66, 33.05, 32.93, 33.15, 32.73, 33.07, 33.59, 35.59, 36.4, 35.16, 37.02, 37.78, 38.9, 38.08, 37.56, 37.2, 37.94, 38.47, 39.25, 39.97, 39.13, 37.94, 38.26, 39.54, 38.57, 39.41, 40.21, 41.25, 39.79, 39.94, 42.65, 42.07, 42.51, 43.89, 42.92, 41.51, 40.96, 40.91, 41.42, 40.6, 38.77, 40.31, 40.36, 37.33, 36.02, 37.73, 36.72, 37.42, 37.99, 39.17, 38.86, 38.82, 38.89, 38.06, 37.51, 39.06, 38.49, 38.27, 37.98, 35.76, 36.89, 36.77, 36.9, 37.55, 37.77, 36.7, 38.06, 37.5, 37.54, 35.6, 35.49, 34.3, 34.16, 36.66, 36.62, 36.52, 35.44, 35.53, 34.59, 34.33, 35.59, 36.77, 36.73, 37.0, 37.91, 37.47, 38.54, 36.83, 33.48, 34.25, 35.58, 36.26, 34.94, 35.35, 34.15, 30.73, 31.21, 31.94, 33.98, 33.89, 33.34, 32.8, 33.24, 35.24, 35.74, 34.4, 34.03, 32.12, 31.37, 33.21, 34.16, 31.01, 31.51, 31.15, 30.96, 30.76, 31.08, 31.1, 30.19, 30.03, 30.29, 28.62, 29.49, 30.03, 31.4, 32.53, 34.61, 34.67, 33.56, 33.46, 34.48, 34.6], "borderColor": "#B86B3C", "backgroundColor": "#B86B3C", "spanGaps": false, "pointRadius": 0, "borderWidth": 1.6}]}, "options": {"scales": {"x": {"ticks": {"maxTicksLimit": 11}}, "y": {"title": {"display": true, "text": "\u00d7"}}}}}], ["c_peer", {"type": "bar", "data": {"labels": ["MSCI", "MCO", "FDS", "SPGI", "ICE"], "datasets": [{"label": "Weekly P/E (\u00d7)", "data": [34.5, 29.5, 22.4, null, null], "backgroundColor": ["#B86B3C", "#3D5A80", "#C9A227", "#2C6E49", "#6B4C7A"], "borderColor": ["#B86B3C", "#3D5A80", "#C9A227", "#2C6E49", "#6B4C7A"], "spanGaps": false}]}, "options": {"plugins": {"legend": {"labels": {"boxWidth": 12, "generateLabels": {"__fn": "peerLegend"}}}}, "scales": {"y": {"min": 0, "title": {"display": true, "text": "\u00d7"}}}}}]]</script><script src="chart.umd.min.js"></script><script src="interactive-bars.js"></script></body></html>
