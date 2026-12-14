@@ -50,6 +50,15 @@
       "pdf": false
     },
     {
+      "ticker": "BKNG-dna-2026-12-14",
+      "name": "Booking Holdings: Company DNA",
+      "path": "BKNG-dna-2026-12-14/",
+      "kind": "management-quality",
+      "summary": "Management-quality checklist for Booking Holdings: capital allocation, pay and ownership, insider trades, balance sheet, stress record, reputation and culture.",
+      "updated": "2026-12-14",
+      "pdf": false
+    },
+    {
       "ticker": "BKNG-earnings-robustness-2026-11-23",
       "name": "Booking Holdings — how robust are the earnings?",
       "path": "BKNG-earnings-robustness-2026-11-23/",
@@ -769,6 +778,20 @@
         "BKNG-unit-econ-2026-09-24"
       ],
       "url": "/t/BKNG/dig/ai-disintermediation/"
+    },
+    {
+      "id": "BKNG-dna-2026-12-14",
+      "type": "dig",
+      "scope": "ticker",
+      "title": "Booking Holdings: Company DNA",
+      "summary": "Management-quality checklist for Booking Holdings: capital allocation, pay and ownership, insider trades, balance sheet, stress record, reputation and culture.",
+      "as_of": "2026-12-14",
+      "status": "live",
+      "pdf": false,
+      "ticker": "BKNG",
+      "dig_type": "management",
+      "slug": "dna",
+      "url": "/t/BKNG/dig/dna/"
     },
     {
       "id": "BKNG-earnings-robustness-2026-11-23",
